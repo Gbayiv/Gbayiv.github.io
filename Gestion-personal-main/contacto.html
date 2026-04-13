@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprint | Soporte</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Ajuste de emergencia para evitar el salto hacia abajo */
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #f1f5f9;
+        }
+        .main-content {
+            flex: 1;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+        }
+        .sidebar {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <aside class="sidebar">
+        <div class="logo-section">
+            <div class="logo-box"><i class="bi bi-layers-half"></i></div>
+            <h3 class="fw-bold m-0">Blueprint</h3>
+        </div>
+        <nav class="d-flex flex-column h-100">
+            <a href="index.html" class="nav-link"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+            <a href="usuarios.html" class="nav-link"><i class="bi bi-people"></i> Personal</a>
+            <a href="contacto.html" class="nav-link active"><i class="bi bi-chat-dots"></i> Soporte</a>
+            
+            <a href="#" onclick="logout()" class="nav-link text-danger mt-auto mb-5">
+                <i class="bi bi-box-arrow-left"></i> Salir
+            </a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="mb-5">
+            <h1 class="fw-bold">Centro de Soporte</h1>
+            <p class="text-muted">Envía reportes o sugerencias al administrador del sistema.</p>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="glass-card">
+                    <h4 class="fw-bold mb-4">Redactar Mensaje</h4>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label class="small fw-bold text-muted mb-2">NOMBRE COMPLETO</label>
+                            <input type="text" id="c-nom" class="form-control" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold text-muted mb-2">CORREO ELECTRÓNICO</label>
+                            <input type="email" id="c-correo" class="form-control" placeholder="juan@ejemplo.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small fw-bold text-muted mb-2">MENSAJE</label>
+                            <textarea id="c-msg" class="form-control" placeholder="Describe tu consulta aquí..." rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-3 mt-2">
+                            <i class="bi bi-send-fill me-2"></i> Guardar en Base de Datos
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="glass-card" style="min-height: 500px;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0">Buzón de Mensajes</h4>
+                        <span class="badge bg-white text-primary rounded-pill px-3 py-2 shadow-sm" id="msgBadge">0</span>
+                    </div>
+                    
+                    <div id="inbox" class="pe-2">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/contacto.js"></script>
+    <script>
+        function logout() {
+            sessionStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

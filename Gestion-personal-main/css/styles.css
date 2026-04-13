@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-light: #818cf8;
+    --glass: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text-dark: #1e293b;
+    --sidebar-width: 280px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #e2e8f0;
+    color: var(--text-dark);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Esferas de Fondo Dinámicas */
+.background-blobs {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+    filter: blur(80px);
+    border-radius: 50%;
+    opacity: 0.5;
+    top: -100px; right: -100px;
+}
+
+.blob-2 {
+    background: #fda4af;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+}
+
+/* Sidebar Estilo Glass */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3.5rem;
+}
+
+.logo-box {
+    width: 40px; height: 40px;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+}
+
+.nav-link {
+    color: #64748b;
+    padding: 1rem 1.2rem;
+    border-radius: 15px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-link i { font-size: 1.2rem; margin-right: 12px; }
+
+.nav-link:hover, .nav-link.active {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* Área de Contenido */
+.main-content {
+    flex: 1;
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+/* Tarjeta Estilo Cristal */
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* Botones */
+.btn-add {
+    background: var(--primary);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Tablas */
+.table { margin: 0; color: var(--text-dark); }
+.table thead th {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 1.5rem;
+}
+
+.table tbody td {
+    padding: 1.2rem 1.5rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.badge-cargo {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+}
+
+.avatar-circle {
+    width: 35px; height: 35px;
+    background: var(--primary-light);
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* Responsividad */
+@media (max-width: 992px) {
+    body { flex-direction: column; overflow-y: auto; }
+    .sidebar { width: 100%; height: auto; }
+    .main-content { padding: 1.5rem; }
+}
